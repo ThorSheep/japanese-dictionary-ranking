@@ -6,7 +6,7 @@ Reproducibility materials for a mini-thesis comparing four ranking strategies ov
 
 ## Manuscript status
 
-The manuscript includes the author-confirmed motivation, consolidated limitations, reproducibility statement and AI-use reflection, including shortcomings of the initial AI draft and the author's requested corrections. The PDF was compiled by the author from this updated source; the source, PDF and style file are synchronized with the local English working copy. Main results can be reproduced using the commands below.
+The manuscript includes the author-confirmed motivation, consolidated limitations, reproducibility statement and AI-use reflection, including shortcomings of the initial AI draft and the author's requested corrections. The source includes the GitHub repository link, and the included PDF has been recompiled by the author and synchronized with the local English working copy. Main results can be reproduced using the commands below.
 
 ## Contents
 
