@@ -1,5 +1,7 @@
 # Confusion-Priority Ranking for Japanese Dictionary Lookup
 
+**English** | [繁體中文](README.zh-TW.md)
+
 Reproducibility materials for a mini-thesis comparing four ranking strategies over the same one-edit candidate set. The fourth strategy prioritizes one small-kana ゅ/ょ substitution after exact matching and before the binary dictionary commonness flag.
 
 ## Manuscript status
@@ -10,6 +12,7 @@ The manuscript includes the author-confirmed motivation, consolidated limitation
 
 ```text
 README.md
+README.zh-TW.md
 .gitignore
 .gitattributes
 verify_results.py
@@ -42,7 +45,7 @@ runs/validation-20261216-v1/
   example_cases.csv
 ```
 
-The repository includes the English-facing implementation and recorded results. Japanese readings and original-language bibliographic metadata are retained. Tutorials, Chinese project/manuscript copies, historical document mirrors, archives, local editor configuration, and build intermediates are excluded.
+The repository includes the English-facing implementation and recorded results, with English and Traditional Chinese README files. Japanese readings and original-language bibliographic metadata are retained. Tutorials, Chinese project/manuscript copies, historical document mirrors, archives, local editor configuration, and build intermediates are excluded.
 
 ## Environment
 
