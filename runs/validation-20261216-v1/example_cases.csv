@@ -1,0 +1,5 @@
+﻿target_id,arm,target,common,length_band,case_id,condition,query,query_in_lexicon,gold_priority,false_priority_count,priority_candidates,candidate_count,distance_lexical_rank,exact_first_rank,common_first_rank,exact_confusion_common_rank
+P0001,positive,きょし,0,2–3,P0001-confusion,confusion,きゅし,0,1,0,"[""きょし""]",18,15,18,18,1
+G0441,general,がじょう,1,4–5,G0441-deletion,deletion,がじょ,0,0,1,"[""がじゅ""]",25,5,1,1,2
+S0003,stress,きゅうてん,0,4–5,S0003-decoy_error,decoy_error,だきゅうてん,0,0,1,"[""だきょうてん""]",3,1,1,1,2
+S0062,stress,ふくじゅう,1,4–5,S0062-decoy_error,decoy_error,らくじゅう,0,0,1,"[""らくじょう""]",12,6,3,3,4

@@ -1,0 +1,204 @@
+{
+  "version": "validation_v1",
+  "general_per_cell": 100,
+  "positive_per_cell": 20,
+  "stress_per_cell_max": 50,
+  "sample_seed": 26121601,
+  "noise_seed": 26121602,
+  "stress_seed": 26121603,
+  "bootstrap_seed": 26121604,
+  "bootstrap_replicates": 2000,
+  "target_lengths": [
+    2,
+    8
+  ],
+  "general_operations": [
+    "substitution",
+    "deletion",
+    "insertion",
+    "transpose"
+  ],
+  "primary_baseline": "exact_first",
+  "fourth_method": "exact_confusion_common",
+  "fourth_rule": {
+    "version": "exact_confusion_common_v1",
+    "frozen_on": "2026-12-16",
+    "order": [
+      "exact_match",
+      "one_yu_yo_swap",
+      "dictionary_common_flag",
+      "unicode_order"
+    ],
+    "candidate_search": "unchanged_one_edit",
+    "uses_gold_or_condition": false
+  },
+  "stress_policy": "query absent from dictionary; at least one dictionary yu/yo decoy; gold is another one-edit candidate; no ranking-based selection; one selected target per query; targets unique across arms",
+  "sampling_note": "six commonness by length strata; stress capped by available distinct targets; each arm reported separately",
+  "evaluation_note": "protocol recorded locally before scoring, not externally preregistered; same dictionary, synthetic errors, no human behavior claims",
+  "recorded_at": "2026-12-16T23:56:07.797609+08:00",
+  "excluded_readings": 3814,
+  "previous_sources": [
+    {
+      "path": ".local\\validation\\legacy-data-only\\trials.csv",
+      "sha256": "7fc1d041a3a9b14f9dab627ded96c4b819564fde8793aaae3bb193ac2f4373e2"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\corrupted\\targets.csv",
+      "sha256": "cbfe86832e1def548a035b81c39c551f6db8c56703be5da74b5b09de4302482a"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\corrupted\\trials.csv",
+      "sha256": "e654a530adf9023707e96e976bd127058a5da9db19ab2528674c24f53976aa37"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\pilot\\en\\results\\targets.csv",
+      "sha256": "0eb7ad61a6bfd47b7f3cf0263d79d6860fdd6641a83aa44afb7582e343665d63"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\pilot\\en\\results\\trials.csv",
+      "sha256": "8155a9afd9c53b46df29618f56c543459152864e4689848b2038a405b7d1956c"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\pilot\\zh-TW\\results\\targets.csv",
+      "sha256": "0eb7ad61a6bfd47b7f3cf0263d79d6860fdd6641a83aa44afb7582e343665d63"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\pilot\\zh-TW\\results\\trials.csv",
+      "sha256": "8155a9afd9c53b46df29618f56c543459152864e4689848b2038a405b7d1956c"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\replay\\en\\results\\targets.csv",
+      "sha256": "cbfe86832e1def548a035b81c39c551f6db8c56703be5da74b5b09de4302482a"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\replay\\en\\results\\trials.csv",
+      "sha256": "58dbecc3f20d9194998136bc5f323d6babaf058f6ba2ebe5b2cf4a73e407c370"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\replay\\zh-TW\\results\\targets.csv",
+      "sha256": "cbfe86832e1def548a035b81c39c551f6db8c56703be5da74b5b09de4302482a"
+    },
+    {
+      "path": ".local\\validation\\method4-20261216-010220-886813\\replay\\zh-TW\\results\\trials.csv",
+      "sha256": "58dbecc3f20d9194998136bc5f323d6babaf058f6ba2ebe5b2cf4a73e407c370"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-final\\corrupted-rank\\targets.csv",
+      "sha256": "8001eece88d6f6b0d583fa5a3404b4c333022decba62df4bd4a671959c4219bb"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-final\\corrupted-rank\\trials.csv",
+      "sha256": "372f7367c2c7fe82a96df0e67d72a4eb925deef8e7d53e0d36e3c518b48b99c2"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-final\\hw3-kana\\full-small\\targets.csv",
+      "sha256": "8001eece88d6f6b0d583fa5a3404b4c333022decba62df4bd4a671959c4219bb"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-final\\hw3-kana\\full-small\\trials.csv",
+      "sha256": "0fd3b632b31d1f0376021f8dd44d51bd8173c0fcb48480bccd4d81bdd5717325"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-final\\hw3-kana-zh-TW\\full-small\\targets.csv",
+      "sha256": "8001eece88d6f6b0d583fa5a3404b4c333022decba62df4bd4a671959c4219bb"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-final\\hw3-kana-zh-TW\\full-small\\trials.csv",
+      "sha256": "0fd3b632b31d1f0376021f8dd44d51bd8173c0fcb48480bccd4d81bdd5717325"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-pilot-v1\\en\\results\\targets.csv",
+      "sha256": "0eb7ad61a6bfd47b7f3cf0263d79d6860fdd6641a83aa44afb7582e343665d63"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-pilot-v1\\en\\results\\trials.csv",
+      "sha256": "5ec23e5ebaf9b237777202d1be31760b122409f9b03b9ba2e8f802596ef828f3"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-pilot-v1\\zh-TW\\results\\targets.csv",
+      "sha256": "0eb7ad61a6bfd47b7f3cf0263d79d6860fdd6641a83aa44afb7582e343665d63"
+    },
+    {
+      "path": ".local\\validation\\yu-yo-pilot-v1\\zh-TW\\results\\trials.csv",
+      "sha256": "5ec23e5ebaf9b237777202d1be31760b122409f9b03b9ba2e8f802596ef828f3"
+    },
+    {
+      "path": "hw3-kana\\.local\\bilingual-test\\results\\trials.csv",
+      "sha256": "7fc1d041a3a9b14f9dab627ded96c4b819564fde8793aaae3bb193ac2f4373e2"
+    },
+    {
+      "path": "hw3-kana\\.local\\reproduction\\results\\trials.csv",
+      "sha256": "7fc1d041a3a9b14f9dab627ded96c4b819564fde8793aaae3bb193ac2f4373e2"
+    },
+    {
+      "path": "hw3-kana-zh-TW\\.local\\bilingual-test\\results\\trials.csv",
+      "sha256": "7fc1d041a3a9b14f9dab627ded96c4b819564fde8793aaae3bb193ac2f4373e2"
+    },
+    {
+      "path": "hw3-kana-zh-TW\\.local\\reproduction\\results\\trials.csv",
+      "sha256": "7fc1d041a3a9b14f9dab627ded96c4b819564fde8793aaae3bb193ac2f4373e2"
+    },
+    {
+      "path": "runs\\20261208-124328-896070\\en\\results\\trials.csv",
+      "sha256": "c8981ebbfa7026e48140754d5fb085753c547ff94dff20fae71840ef49f52bc5"
+    },
+    {
+      "path": "runs\\20261208-124328-896070\\zh-TW\\results\\trials.csv",
+      "sha256": "c8981ebbfa7026e48140754d5fb085753c547ff94dff20fae71840ef49f52bc5"
+    },
+    {
+      "path": "runs\\yu-yo-20261215-233546-722776\\en\\results\\targets.csv",
+      "sha256": "0eb7ad61a6bfd47b7f3cf0263d79d6860fdd6641a83aa44afb7582e343665d63"
+    },
+    {
+      "path": "runs\\yu-yo-20261215-233546-722776\\en\\results\\trials.csv",
+      "sha256": "5ec23e5ebaf9b237777202d1be31760b122409f9b03b9ba2e8f802596ef828f3"
+    },
+    {
+      "path": "runs\\yu-yo-20261215-233546-722776\\zh-TW\\results\\targets.csv",
+      "sha256": "0eb7ad61a6bfd47b7f3cf0263d79d6860fdd6641a83aa44afb7582e343665d63"
+    },
+    {
+      "path": "runs\\yu-yo-20261215-233546-722776\\zh-TW\\results\\trials.csv",
+      "sha256": "5ec23e5ebaf9b237777202d1be31760b122409f9b03b9ba2e8f802596ef828f3"
+    },
+    {
+      "path": "runs\\yu-yo-20261215-234837-331750\\en\\results\\targets.csv",
+      "sha256": "cbfe86832e1def548a035b81c39c551f6db8c56703be5da74b5b09de4302482a"
+    },
+    {
+      "path": "runs\\yu-yo-20261215-234837-331750\\en\\results\\trials.csv",
+      "sha256": "53e836e38bcbacd513dbc6bb9a090583cba54a932c772fa728a2df0240632cd0"
+    },
+    {
+      "path": "runs\\yu-yo-20261215-234837-331750\\zh-TW\\results\\targets.csv",
+      "sha256": "cbfe86832e1def548a035b81c39c551f6db8c56703be5da74b5b09de4302482a"
+    },
+    {
+      "path": "runs\\yu-yo-20261215-234837-331750\\zh-TW\\results\\trials.csv",
+      "sha256": "53e836e38bcbacd513dbc6bb9a090583cba54a932c772fa728a2df0240632cd0"
+    },
+    {
+      "path": "runs\\yu-yo-20261216-085428-378119\\en\\results\\targets.csv",
+      "sha256": "cbfe86832e1def548a035b81c39c551f6db8c56703be5da74b5b09de4302482a"
+    },
+    {
+      "path": "runs\\yu-yo-20261216-085428-378119\\en\\results\\trials.csv",
+      "sha256": "58dbecc3f20d9194998136bc5f323d6babaf058f6ba2ebe5b2cf4a73e407c370"
+    },
+    {
+      "path": "runs\\yu-yo-20261216-085428-378119\\zh-TW\\results\\targets.csv",
+      "sha256": "cbfe86832e1def548a035b81c39c551f6db8c56703be5da74b5b09de4302482a"
+    },
+    {
+      "path": "runs\\yu-yo-20261216-085428-378119\\zh-TW\\results\\trials.csv",
+      "sha256": "58dbecc3f20d9194998136bc5f323d6babaf058f6ba2ebe5b2cf4a73e407c370"
+    }
+  ],
+  "additional_explanatory_examples_excluded": [
+    "きゅうり",
+    "きゅう",
+    "きぼり"
+  ],
+  "stress_previously_observed_queries_excluded": 18220
+}

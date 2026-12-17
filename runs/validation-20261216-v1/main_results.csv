@@ -1,0 +1,13 @@
+﻿arm,condition,subset,method,n,top1_hits,top3_hits,top1,top3
+general,all_errors,all,distance_lexical,2400,1262,1608,52.583333,67.000000
+general,all_errors,all,exact_first,2400,1367,1708,56.958333,71.166667
+general,all_errors,all,common_first,2400,1373,1712,57.208333,71.333333
+general,all_errors,all,exact_confusion_common,2400,1366,1708,56.916667,71.166667
+positive,all_errors,all,distance_lexical,120,36,57,30.000000,47.500000
+positive,all_errors,all,exact_first,120,39,64,32.500000,53.333333
+positive,all_errors,all,common_first,120,40,65,33.333333,54.166667
+positive,all_errors,all,exact_confusion_common,120,83,120,69.166667,100.000000
+stress,all_errors,all,distance_lexical,300,67,183,22.333333,61.000000
+stress,all_errors,all,exact_first,300,102,194,34.000000,64.666667
+stress,all_errors,all,common_first,300,102,194,34.000000,64.666667
+stress,all_errors,all,exact_confusion_common,300,0,173,0.000000,57.666667

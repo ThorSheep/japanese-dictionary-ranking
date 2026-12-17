@@ -1,0 +1,60 @@
+{
+  "study": "target_disjoint_validation_v1",
+  "dictionary_sha256": "7cfd77275c340adce8bd71041a6f5d36a3f27c8b459f7a650c8f74b87ce0c5c1",
+  "dictionary_version": "3.6.2+20261201004531",
+  "dictionary_entries": 219330,
+  "methods": [
+    "distance_lexical",
+    "exact_first",
+    "common_first",
+    "exact_confusion_common"
+  ],
+  "fourth_rule": {
+    "version": "exact_confusion_common_v1",
+    "frozen_on": "2026-12-16",
+    "order": [
+      "exact_match",
+      "one_yu_yo_swap",
+      "dictionary_common_flag",
+      "unicode_order"
+    ],
+    "candidate_search": "unchanged_one_edit",
+    "uses_gold_or_condition": false
+  },
+  "targets_by_arm": {
+    "general": 600,
+    "positive": 120,
+    "stress": 300
+  },
+  "queries_by_arm": {
+    "general": 3000,
+    "positive": 240,
+    "stress": 600
+  },
+  "stress_strata": {
+    "(False, '2–3')": 50,
+    "(False, '4–5')": 50,
+    "(False, '6–8')": 50,
+    "(True, '2–3')": 50,
+    "(True, '4–5')": 50,
+    "(True, '6–8')": 50
+  },
+  "stress_queries_inspected": 5336,
+  "previously_seen_query_overlap_by_arm": {
+    "general": 154,
+    "positive": 20,
+    "stress": 19
+  },
+  "duplicate_query_strings": 34,
+  "frozen_files": {
+    "protocol.json": "a14a44ec3957db90a0e576b225fddda44b0f89d9e9e2da32baafb34b608a9b62",
+    "excluded_readings.csv": "8deb93674da2eb00cedb92157cf7a49149c932796b483145ef4cbadcbc5e2147",
+    "targets.csv": "f3316f03f6b9a9b4cf7af63f5b4c390fb74fdd53b3a1c847ec8824f593809ed1",
+    "cases.csv": "255d22b2bd22595494df1c85ea99e54dfa8f2fb9bc987d2b4afdb66f462816b9"
+  },
+  "frozen_source": {
+    "experiment.py": "edc38be84548e001830844ab27f31fff2e4e315ad4800b8878775fe8b868d370",
+    "experiment_yu_yo.py": "2b7b71ad99326bd30d733d594934c7b764dea6614d1645190004179b3cd4d48d",
+    "validation_study.py": "86524f2e45e12cbaf8e6aab094a49a438c5ff5037323b93a6082564a47da2f9d"
+  }
+}

@@ -1,0 +1,253 @@
+% !TeX root = main.tex
+% English translation of the author-confirmed Chinese manuscript.
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage{xeCJK}
+\setCJKmainfont{Yu Gothic}
+\setCJKsansfont{Yu Gothic}
+\setCJKmonofont{Yu Gothic}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true}
+\setlength{\emergencystretch}{2em}
+\title{Benefits and Costs of Confusion-Priority Ranking in Japanese Dictionary Lookup:\\A Case Study of Small Yu and Yo}
+\author{Shang-Yang Chen / 115522083}
+\date{17 December 2026}
+
+\renewcommand{\shorttitle}{Confusion-priority Ranking}
+\begin{document}
+\maketitle
+
+
+
+
+
+\begin{abstract}
+
+Approximate Japanese dictionary lookup can retrieve a target reading after an input error, but ranking can also promote non-target readings. This study compares four strategies sharing the same one-edit candidate set and examines the benefits and costs of adding ゅ/ょ confusion priority to exact-match and dictionary-commonness priority. Using a fixed JMdict snapshot, we select 1,020 readings excluded from earlier targets and programmatically construct general errors, true-confusion errors, and decoy stress queries. Together with clean controls, these yield 3,840 queries. Relative to the exact-match and commonness baseline, the additional rule raises Top-1 from 32.50\% to 69.17\% and Top-3 from 53.33\% to 100.00\% on 120 true-confusion queries. On 300 decoy stress queries, however, Top-1 falls from 34.00\% to 0.00\% and Top-3 from 64.67\% to 57.67\%. On 2,400 general errors, Top-1 decreases slightly from 56.96\% to 56.92\%, while Top-3 remains unchanged. The results show that unconditional confusion priority helps its corresponding error pattern while displacing other plausible candidates, revealing its benefits and costs across three types of synthetic queries.
+
+\end{abstract}
+\noindent\textbf{Keywords:} Japanese dictionary lookup; approximate retrieval; candidate ranking; kana confusion; synthetic errors
+
+\section{Introduction}
+
+This study is motivated by the author's background in learning Japanese and interest in combining Japanese learning questions with computational analysis. Dictionary lookup provides a concrete application: while learners are developing their knowledge of word readings, the ordering of similar readings becomes a relevant tool-design question. This starting point led us to research on native Chinese speakers learning Japanese and to consider how reported confusion patterns could be translated into an implementable dictionary ranking rule.
+
+A Japanese dictionary query may differ from the intended reading by one character. Searching nearby strings expands the candidate set to include similar dictionary readings and introduces the need to determine their display order. A lower-ranked target requires inspecting more candidates. Whether a candidate set contains the target and where the target ranks are therefore separate questions.
+
+For the specific rule, Liu's (2024) study of Chinese-speaking Japanese learners identified confusion between ゅ and ょ as one error pattern in palatalized-sound pronunciation\cite{ref2}. This finding offers a starting point for connecting learner research with dictionary lookup: the pair has a clearly defined relationship that can be expressed as a character-substitution condition and evaluated within a fixed candidate set. We therefore select this confusion as an initial experiment to examine the benefits and costs of adding a learner-related confusion cue to ranking.
+
+Earlier program experiments suggested two design considerations. First, exact-match priority preserves the valid reading actually entered, while commonness can order the remaining candidates. Second, a specific kana-confusion rule can further distinguish candidates at the same one-edit level. Since a query can have several plausible candidates, this rule can also promote a non-target reading.
+
+We implement a rule for substituting small ゅ and ょ and ask two questions. While retaining exact matches first, does prioritizing a candidate with one ゅ/ょ substitution improve ranking for the corresponding errors? How does the designated target's rank change when the priority candidate is another reading?
+
+We compare the ranking benefits and costs across general errors, true confusion, and decoy stress queries. Per-query rank changes help identify the rule's applicable conditions and failure mechanisms.
+
+\section{Related Work and Scope}
+
+Japanese input correction is an established research topic. Kasahara et al. (2011) studied error-correcting romaji-to-kana conversion for Japanese language education\cite{ref1}. Our study focuses on dictionary retrieval after kana input and examines the ordering of candidate readings.
+
+Liu (2024) analyzed pronunciation assignments from Chinese-speaking Japanese learners and identified ゅ/ょ confusion among their error patterns\cite{ref2}. We use this pair as a controlled confusion rule and examine its role in dictionary ranking through synthetic queries.
+
+JMdict provides machine-readable Japanese lexical and reading data\cite{ref3}; we use a fixed JSON conversion from jmdict-simplified\cite{ref4}. Under the same candidate set, we evaluate both matching cases and stress cases with a non-target confusion candidate to reveal the benefits and costs of promoting candidates.
+
+\section{Method}
+
+\subsection{Dictionary and Retrieval Unit}
+
+We use the English-gloss JMdict JSON archive from jmdict-simplified version \texttt{3.6.2+20261201004531}. English identifies the gloss version; retrieval and evaluation use Japanese kana readings. The archive contains 219,330 entries. The program applies Unicode NFKC normalization, converts standard katakana to hiragana, retains readings consisting of hiragana and the prolonged sound mark, and merges duplicates, producing 209,051 distinct readings.
+
+A merged reading is marked common if any contributing source reading has the common flag. Ranking uses this binary flag to represent commonness, and hits are determined by the designated reading string. The archive's SHA-256 and program hashes are retained in the experiment records.
+
+\subsection{Candidate Search and Ranking Strategies}
+
+All methods share the same candidate set: the query itself when present in the dictionary, plus dictionary readings reachable by one deletion, insertion, substitution, or transposition of unequal adjacent characters. Operations use normalized Unicode code points, and reading length is measured in code points. Test errors use the same operations, ensuring that every designated target is in the candidate set so that ranking can be compared.
+
+The four methods apply the following priorities from left to right, with Unicode order as the final deterministic tie-breaker:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Method & Program identifier & Priority order \\
+\midrule
+M1 & \texttt{distance\_lexical} & Exact match \ensuremath{\rightarrow} Unicode order \\
+M2 & \texttt{exact\_first} & Exact match \ensuremath{\rightarrow} Common flag \ensuremath{\rightarrow} Unicode order \\
+M3 & \texttt{common\_first} & Common flag \ensuremath{\rightarrow} Exact match \ensuremath{\rightarrow} Unicode order \\
+M4 & \texttt{exact\_confusion\_common} & Exact match \ensuremath{\rightarrow} One ゅ/ょ substitution \ensuremath{\rightarrow} Common flag \ensuremath{\rightarrow} Unicode order \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+M4 requires equal string lengths and exactly one differing position containing ゅ in one string and ょ in the other. Either direction and any position are accepted. The ranker takes the query, candidates, and dictionary flags as input and orders them by these conditions. The rule was frozen as \texttt{exact\_confusion\_common\_v1} before this evaluation.
+
+M2 is the primary baseline because it shares exact-match and commonness priority with M4. Their difference more directly isolates the added confusion-priority condition.
+
+\subsection{Test Construction}
+
+Before scoring, the program recorded the sampling plan and seeds locally. Targets found in available earlier experiment and verification records, together with previously illustrated examples, were excluded: 3,814 readings in total. The sample contains 1,020 distinct new targets. Each arm balances six strata crossing common/non-common status with lengths 2–3, 4–5, and 6–8.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}X r r r r@{}}
+\toprule
+Arm & Targets & Error queries & Clean queries & Targets per stratum \\
+\midrule
+General errors & 600 & 2,400 & 600 & 100 \\
+True confusion & 120 & 120 & 120 & 20 \\
+Decoy stress & 300 & 300 & 300 & 50 \\
+Total & 1,020 & 2,820 & 1,020 & — \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Each general target receives one deletion, insertion, substitution, and adjacent transposition, giving four errors, with positions sampled from those eligible for each operation. Targets consisting entirely of the same repeated character are excluded to ensure that transposition changes the string. Inserted and substituted characters are sampled from the dictionary alphabet, with substitution excluding the original character.
+
+Every true-confusion target contains ゅ or ょ. One eligible position is randomly selected and substituted. True confusion means that the query is generated by this operation on its designated target, so gold satisfies the confusion-priority condition.
+
+For the stress arm, we reverse a ゅ/ょ substitution from a dictionary reading to construct a query absent from the dictionary. A target is sampled from its one-edit candidates outside the confusion-priority set. Each query therefore has at least one non-target confusion candidate and one designated target. Sampling follows candidate eligibility and stratum quotas, assigning one target per query. The data are fixed before evaluating method ranks. This arm examines the displacement of other targets by confusion-priority candidates.
+
+One clean query is retained per target, giving 3,840 queries overall. Target, noise, and stress sampling use seeds \texttt{26121601}, \texttt{26121602}, and \texttt{26121603}, respectively. Excluding earlier targets defines this new-target validation; query-string repetition is reported in the limitations.
+
+\subsection{Evaluation and Checks}
+
+Top-k is the percentage of queries placing the designated target within the first k candidates. We report Top-1, Top-3, and per-query rank improvements, demotions, and ties for M4 relative to M2. The three error arms and clean inputs are reported separately to compare ranking under different conditions.
+
+Paired hit-rate differences between M4 and M2 are evaluated using 2,000 percentile bootstrap replicates, stratified into six cells and clustered by target. The four general errors for a target are resampled together to preserve their dependence. The base seed is \texttt{26121604}, with arm and metric offsets.
+
+Execution checks include data and source hashes, target exclusions, candidate-set equality, and ranks. Each target rank is also cross-checked by counting candidates with sorting keys preceding the target. The English and Chinese program versions are run separately on the same data, producing identical trial records and numeric tables as a cross-version reproducibility and consistency check.
+
+\section{Results}
+
+\subsection{Performance Across Error Arms}
+
+Table~\ref{tab:main} reports hit rates for the three error arms. All methods use the same queries within an arm; clean controls are reported separately below.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Top-1 and Top-3 hit rates (\%).}
+\label{tab:main}
+\small
+\begin{tabularx}{\linewidth}{@{}X l r r@{}}
+\toprule
+Arm (error queries) & Method & Top-1 & Top-3 \\
+\midrule
+General (2,400) & M1 & 52.58 & 67.00 \\
+General (2,400) & M2 & 56.96 & 71.17 \\
+General (2,400) & M3 & 57.21 & 71.33 \\
+General (2,400) & M4 & 56.92 & 71.17 \\
+True confusion (120) & M1 & 30.00 & 47.50 \\
+True confusion (120) & M2 & 32.50 & 53.33 \\
+True confusion (120) & M3 & 33.33 & 54.17 \\
+True confusion (120) & M4 & 69.17 & 100.00 \\
+Decoy stress (300) & M1 & 22.33 & 61.00 \\
+Decoy stress (300) & M2 & 34.00 & 64.67 \\
+Decoy stress (300) & M3 & 34.00 & 64.67 \\
+Decoy stress (300) & M4 & 0.00 & 57.67 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+M4 outperforms the other three methods on true confusion, shows no aggregate benefit on general errors, and declines on stress queries. M3 slightly exceeds M2 and M4 on general errors, while its preservation of clean inputs also needs consideration.
+
+\subsection{Benefits and Demotions Relative to M2}
+
+Relative to M2, M4 improves 79 target ranks and leaves 41 unchanged on true confusion, with no demotions. It gains 44 Top-1 hits and 56 Top-3 hits. The Top-1 increase is 36.67 percentage points, with a 95\% bootstrap interval of [29.17, 45.00]; the Top-3 increase is 46.67 points [40.83, 52.50].
+
+On general errors, 12 target ranks worsen: 11 deletions and one transposition. The other 2,388 are unchanged, with no improvements. One Top-1 hit is lost, while Top-3 hits remain unchanged. The Top-1 difference is \ensuremath{-}0.0417 percentage points, with interval [\ensuremath{-}0.125, 0.000] shown to three decimal places. Thirteen general queries have non-target confusion-priority candidates, and zero have a gold target satisfying the confusion-priority condition.
+
+On stress queries, 207 target ranks worsen and 93 remain unchanged, with no improvements. All 102 baseline Top-1 hits are lost, and 21 targets leave the top three. Top-1 decreases by 34.00 percentage points, with interval [\ensuremath{-}38.33, \ensuremath{-}29.33]; Top-3 decreases by 7.00 points [\ensuremath{-}10.00, \ensuremath{-}4.33].
+
+\subsection{Exact Matches and Clean Controls}
+
+Across 1,020 clean inputs, M1, M2, and M4 all achieve 100\% Top-1. M3 retains 710 targets in first place, or 69.61\%. In this test, placing commonness before exact matching allows other common readings to outrank some correctly entered targets.
+
+On true confusion, M4 places 83 targets first and 37 second. Those 37 queries are themselves valid dictionary readings, so exact matches precede the designated targets. Exact-match priority preserves first place for valid input and places the confusion target next, illustrating the trade-off between preserving input and recovering gold.
+
+\subsection{Inspectable Cases}
+
+
+\begin{table}[htbp]
+\centering
+\caption{Target ranks before and after adding confusion priority.}
+\label{tab:cases}
+\small
+\begin{tabularx}{\linewidth}{@{}X l l l r@{}}
+\toprule
+Condition & Gold target & Query & Priority candidate & M2 \ensuremath{\rightarrow} M4 \\
+\midrule
+True confusion & きょし & きゅし & きょし & 18 \ensuremath{\rightarrow} 1 \\
+General deletion & がじょう & がじょ & がじゅ & 1 \ensuremath{\rightarrow} 2 \\
+Stress & きゅうてん & だきゅうてん & だきょうてん & 1 \ensuremath{\rightarrow} 2 \\
+Stress & ふくじゅう & らくじゅう & らくじょう & 3 \ensuremath{\rightarrow} 4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The first case shows a substantial promotion when the rule identifies gold. The second shows a general deletion losing first place to a non-target confusion candidate. The fourth shows how even a one-place demotion can remove a Top-3 hit.
+
+\section{Discussion}
+
+\subsection{From Learner Confusion Cues to Dictionary Ranking}
+
+Starting from the author's background in learning Japanese, this study translates a ゅ/ょ confusion cue from research on Chinese speakers into an executable ranking condition. Gains on true confusion show its effect on corresponding synthetic queries; demotions on stress queries show the need to handle other candidates satisfying the same rule. For learning-tool design, the question is how to use confusion information to organize candidates while retaining space for learners to identify their target.
+
+\subsection{Conditional Benefits}
+
+When a query is generated by a ゅ/ょ substitution in its target, confusion priority improves gold's rank. When gold is another nearby reading, the same condition promotes a non-target candidate. Together, the outcomes show that the benefit depends on whether the prioritized string relationship corresponds to gold.
+
+The arms show different effects: substantial gains on true confusion, performance close to baseline on general errors, and ranking losses under stress. Evaluating the rule therefore requires both gold-matching and non-gold-matching conditions.
+
+\subsection{Interpreting 100\% and 0\%}
+
+Perfect Top-3 on true confusion reflects both gold satisfying the rule and the priority-candidate structure in this dictionary. After promotion, 83 targets rank first and the other 37 follow valid exact matches, placing all targets within the first two positions.
+
+Zero Top-1 under stress follows from the test condition and the rule together. The query is absent from the dictionary and has at least one non-target confusion candidate. M4 places matching candidates ahead of gold, so a non-target occupies first place in every query. The paired comparison quantifies the loss to baseline ranking: 102 lost Top-1 hits and 21 targets leaving the top three.
+
+These results inform application of the rule: gains for true confusion and costs from decoys need to be considered together. The overall deployment effect depends on the prevalence of each query type.
+
+\subsection{Limitations}
+
+The study's scope is shaped by data sources, sampling, and retrieval units. All errors are synthetic, and actual input and learning-outcome data from native Chinese speakers remain to be collected. Pronunciation research motivates the rule, while keyboard-error types and frequencies require input records. Random errors drawn from the dictionary alphabet and a rule checking only ゅ/ょ substitutions also omit differences in natural spelling and phonological context.
+
+Sampling and retrieval use the same dictionary, giving within-dictionary new-target validation. Although earlier targets are excluded, the general, true-confusion, and stress arms contain 154, 20, and 19 query records whose strings occurred in earlier logs; stress overlaps are clean controls. Across the full dataset, the number of query records beyond the number of unique query strings is 34. External dictionaries and entirely unseen queries remain for future testing. The sampling plan was locally recorded without external preregistration.
+
+Each arm balances commonness and length; general errors have equal counts of four edit operations, while stress deliberately selects queries with non-target confusion candidates. Results describe their respective conditions, and natural-use benefits require error-type prevalence data. Zero general cases have gold satisfying the confusion-priority condition, which also limits that arm's coverage of potential benefits. Bootstrap intervals describe sampling variation within this synthetic design; intervals containing zero or having zero width do not establish real-use equivalence.
+
+Hits use normalized reading strings and lengths use Unicode code points. Written forms, senses, context, and Japanese mora counts offer further evaluation levels. Commonness uses a binary dictionary flag, and candidate search and error construction use one edit, focusing conclusions on ranking under those settings. Multiple errors, continuous frequency information, romaji keyboard proximity, other kana confusions, and fuller phonetic models remain for further evaluation.
+
+\section{Conclusion}
+
+Motivated by the author's background in learning Japanese, this study connects confusion cues from research on native Chinese learners with computational dictionary retrieval. We compare four ranking methods under a fixed candidate set and test ゅ/ょ priority across three arms of new targets. The rule improves hit rates on true confusion but demotes targets under decoy stress and gives no aggregate improvement on general errors. Exact-match priority preserves first place for all clean inputs in this test, while unconditional confusion priority can still displace other plausible candidates.
+
+This experiment connects Japanese learning, prior confusion research, and reproducible computational evaluation, demonstrating the value of testing both matching and failure cases. Future work could collect actual dictionary queries from native Chinese learners to examine confusion cues in input, and compare softer confusion bonuses with contextual ranking to retain gains on true confusion while reducing non-target promotions.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Kasahara, S., Komachi, M., Nagata, M., and Matsumoto, Y. (2011). Error Correcting Romaji-kana Conversion for Japanese Language Education. Proceedings of the Workshop on Advances in Text Input Methods (WTIM 2011), 38–42. \url{https://aclanthology.org/W11-3506/}
+\bibitem{ref2} 劉羅麟 (2024). 日本語学習者による拗音の誤用パターンと内省―中国語話者を対象とした発音授業の結果から― [Error patterns and reflections on palatalized sounds among Japanese learners: Results from pronunciation classes for Chinese speakers; descriptive English translation]. 音声研究, 28(2), 27–35. \url{https://doi.org/10.24467/onseikenkyu.28.2_27}
+\bibitem{ref3} Electronic Dictionary Research and Development Group. JMdict/EDICT Dictionary Project. \url{https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html} (accessed 17 December 2026).
+\bibitem{ref4} scriptin. jmdict-simplified [Data and software project]. \url{https://github.com/scriptin/jmdict-simplified} (snapshot used: 3.6.2+20261201004531).
+\end{thebibliography}
+\appendix
+\section{Reproducibility and Data Sources}
+
+The project provides the code, fixed test data, and evaluation outputs. The root \texttt{README.md} documents the environment, dictionary version and acquisition, complete reproduction commands, and result-file roles. Readers can follow these steps to reproduce the paper's main numbers and examples.
+
+\section{AI Assistance and Author Reflection}
+
+Codex/ChatGPT assisted with literature search and organization, design discussion, implementation, synthetic test construction, result aggregation, and drafting. I first proposed Japanese dictionary lookup as the research direction and supplied the initial program for AI analysis. I then asked the AI to organize prior work and find studies of native Chinese speakers learning Japanese. After reviewing these materials, I decided to connect palatalized-sound confusion research with the existing lookup study and selected ゅ/ょ as the ranking rule's starting point.
+
+Before modifying the methods, I examined the initial results and proposed preserving exact matches first and distinguishing candidates at the same edit level through confusion relationships. Discussion with the AI led to a fourth method alongside the original three. I personally operated the four-method comparison and inspected its results, after which the AI helped summarize gains, losses, and cases. The additional new-target validation data and evaluation were produced by the AI through local tools; the data and trial records are retained in the project.
+
+AI assistance mainly reduced the time needed to organize literature leads, modify programs, and aggregate results. I participated in choosing the research direction, interpreting the initial results, and deciding whether to adopt the added rule.
+
+The initial AI draft did not clearly connect my background in learning Japanese, prior research on Chinese-speaking learners, and the reasons for choosing the ゅ/ょ rule. It also repeatedly used precautionary negative statements, which made the argument harder to follow. I pointed out these issues and asked the AI to state the motivation explicitly in the introduction and connect it to the discussion and conclusion. I also requested direct descriptions in place of repetitive caveats, with necessary qualifications consolidated in the limitations section. These revisions showed me that AI can organize material quickly, while the presentation of the research question and the clarity of the argument still require my reading, judgment, and specific feedback.
+
+Finally, I read and revised the content in a Chinese LaTeX working draft and used VS Code to edit and compile the PDF. This process let me progressively check the correspondence among text, numbers, and layout, while AI-generated drafts and analyses served as working materials for continued review and revision.
+\end{document}

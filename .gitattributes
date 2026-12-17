@@ -1,0 +1,2 @@
+# Frozen source and dataset hashes require exact bytes on all systems.
+* -text

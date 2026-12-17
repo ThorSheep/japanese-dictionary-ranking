@@ -1,0 +1,22 @@
+# Local downloads and regenerated outputs
+hw3-kana/data/
+runs/reproduced/
+verification-output/
+# Caches and local editor settings
+__pycache__/
+*.py[cod]
+.local/
+.vscode/
+.DS_Store
+Thumbs.db
+# TeX intermediates; keep the submitted PDF and source
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg

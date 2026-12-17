@@ -1,0 +1,4 @@
+﻿arm,condition,subset,n,rank_improved,rank_worsened,rank_unchanged,top1_gained,top1_lost,top1_delta_pp,top3_gained,top3_lost,top3_delta_pp
+general,all_errors,all,2400,0,12,2388,0,1,-0.041667,0,0,0.000000
+positive,all_errors,all,120,79,0,41,44,0,36.666667,56,0,46.666667
+stress,all_errors,all,300,0,207,93,0,102,-34.000000,0,21,-7.000000

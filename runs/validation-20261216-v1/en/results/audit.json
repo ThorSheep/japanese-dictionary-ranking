@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "targets": 1020,
+  "queries": 3840,
+  "target_disjoint_from_development": true,
+  "all_four_ranks_independently_checked": true,
+  "no_human_data": true,
+  "tex_pdf_generated": false,
+  "dataset_manifest_sha256": "c4c8671249631741f187e1cb13c72f86761b389b1b94a26c39936c2d78898a5c",
+  "frozen_source": {
+    "experiment.py": "edc38be84548e001830844ab27f31fff2e4e315ad4800b8878775fe8b868d370",
+    "experiment_yu_yo.py": "2b7b71ad99326bd30d733d594934c7b764dea6614d1645190004179b3cd4d48d",
+    "validation_study.py": "86524f2e45e12cbaf8e6aab094a49a438c5ff5037323b93a6082564a47da2f9d"
+  }
+}
