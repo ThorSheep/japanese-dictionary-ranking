@@ -16,6 +16,10 @@ README.zh-TW.md
 .gitignore
 .gitattributes
 verify_results.py
+.agents/skills/jdict-reproduce/
+  SKILL.md
+  scripts/run.py
+skill-demo/report.json
 hw3-kana/
   experiment.py
   experiment_yu_yo.py
@@ -115,6 +119,24 @@ PASS: all six recorded outputs, two compact tables and paper examples match.
 此檢查逐位元組比對六份完整輸出，擷取兩份主要結果表，並將論文案例與逐筆資料核對。以上重現的是公開固定查詢的評分。若要重建最初的抽樣過程，還需要 `dataset/protocol.json` 所列的歷史排除來源；這些開發紀錄未納入精簡版本，但目標排除清單與固定查詢已提供。
 
 重現既有數字時請保留凍結檔案原樣。`.gitattributes` 關閉換行正規化，以維持跨平台雜湊一致。自動格式化或修改三份凍結程式、測試資料的換行，會使驗證拒絕執行。若要修改規則或抽樣，請另外建立研究版本。
+
+## Agent skill（HW3 加分項目）
+
+專案包含 [jdict-reproduce](.agents/skills/jdict-reproduce/SKILL.md)，將實驗重現與結果核對包裝成 Agent 可呼叫的 skill。在 Codex 中開啟本 repository 根目錄後，可以輸入：
+
+```text
+使用 $jdict-reproduce 重跑已發表的實驗，核對論文表格與案例，並說明改善和退步。
+```
+
+若使用的 Agent 工具沒有自動找到專案內的 skill，可以直接指定讀取 `.agents/skills/jdict-reproduce/SKILL.md`。不透過 Agent 也可以執行相同流程：
+
+```powershell
+python -B -X utf8 .agents/skills/jdict-reproduce/scripts/run.py
+```
+
+流程依序執行方法行為測試、固定資料集的重新評分與既有結果比對，再將各階段紀錄、檔案校驗碼及 `report.json` 寫到 `verification-output/` 下的新資料夾。任一階段失敗會回傳非零結束碼。報告會區分工具執行與作者親自操作；流程不修改或編譯論文。首次執行需要前述固定版本的字典。這個 skill 包裝既有研究程式，沒有新增方法或變更研究結果。
+
+[skill-demo/report.json](skill-demo/report.json) 是 2026 年 12 月 19 日（臺北時間）由 Agent 執行並通過的示範紀錄：五項方法行為測試、1,020 個目標及 3,840 筆查詢；六份輸出、兩份論文精簡表格及論文案例全部一致。這是 skill 輸出的歷史範例；要重新驗證，請執行上面的指令。
 
 ## 結果檔案位置
 

@@ -16,6 +16,10 @@ README.zh-TW.md
 .gitignore
 .gitattributes
 verify_results.py
+.agents/skills/jdict-reproduce/
+  SKILL.md
+  scripts/run.py
+skill-demo/report.json
 hw3-kana/
   experiment.py
   experiment_yu_yo.py
@@ -115,6 +119,24 @@ PASS: all six recorded outputs, two compact tables and paper examples match.
 The comparison checks the six complete outputs byte for byte, extracts the two compact result tables, and checks each published example against the trial data. This reproduces scores on the fixed published cases. Recreating the original sampling process also requires the historical exclusion sources listed in `dataset/protocol.json`; those development logs are not part of this compact release. The exclusion list and published cases are included.
 
 Keep the frozen files unchanged while reproducing reported scores. `.gitattributes` disables line-ending normalization to preserve hash-checked bytes across platforms. Automatic formatting or newline changes to the three frozen programs or dataset files will cause validation to reject them. Use a separate research version for modified rules or sampling.
+
+## Agent skill (HW3 bonus)
+
+The repository includes [jdict-reproduce](.agents/skills/jdict-reproduce/SKILL.md), a skill that packages the experiment reproduction and results audit. Open this repository as the working folder in Codex and request:
+
+```text
+Use $jdict-reproduce to rerun the published experiment, check the paper tables and examples, and explain both the improvements and regressions.
+```
+
+If the host does not discover repository skills, point the agent to `.agents/skills/jdict-reproduce/SKILL.md` directly. The same pipeline is available without an agent:
+
+```powershell
+python -B -X utf8 .agents/skills/jdict-reproduce/scripts/run.py
+```
+
+It runs the behavior tests, a fresh frozen-dataset evaluation and the recorded-output comparison, then writes stage logs, checksums and `report.json` to a new folder under `verification-output/`. A failed stage returns a nonzero exit code. The report distinguishes tool execution from personal author operation. It does not edit or compile the manuscript. The first run needs the pinned dictionary, as described above. This skill wraps existing scientific logic; it adds no method or changes to the reported results.
+
+[skill-demo/report.json](skill-demo/report.json) records a successful agent-run demonstration on December 19, 2026 (Asia/Taipei): five behavior tests, 1,020 targets and 3,840 queries. All six outputs, both compact tables and the published examples matched. This historical report is an example of the skill's output; run the command above to perform a fresh check.
 
 ## Locate the numbers
 
